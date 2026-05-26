@@ -1,0 +1,8 @@
+{
+"name":"KS3 Ratios",
+"short_name":"Ratios",
+"start_url":"./index.html",
+"display":"standalone",
+"background_color":"#eef3ff",
+"theme_color":"#2453d4"
+}

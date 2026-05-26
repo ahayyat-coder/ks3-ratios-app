@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KS3 Ratios App</title>
+
+<link rel="manifest" href="manifest.json">
+
+<meta name="theme-color" content="#2453d4">
+
+<style>
+body{
+font-family:-apple-system,BlinkMacSystemFont,Arial,sans-serif;
+margin:0;
+background:#eef3ff;
+color:#222;
+}
+
+header{
+background:#2453d4;
+color:white;
+padding:20px;
+text-align:center;
+}
+
+.container{
+padding:16px;
+max-width:900px;
+margin:auto;
+}
+
+.card{
+background:white;
+border-radius:18px;
+padding:20px;
+margin-bottom:18px;
+box-shadow:0 4px 10px rgba(0,0,0,0.08);
+}
+
+.question{
+background:#f8fbff;
+padding:16px;
+border-radius:16px;
+margin-bottom:16px;
+border:2px solid #dce6ff;
+}
+
+input{
+width:100%;
+padding:14px;
+font-size:18px;
+border-radius:12px;
+border:2px solid #ccd7ff;
+margin-top:10px;
+}
+
+button{
+width:100%;
+padding:14px;
+margin-top:10px;
+border:none;
+border-radius:12px;
+background:#2453d4;
+color:white;
+font-size:18px;
+font-weight:bold;
+}
+
+.feedback{
+display:none;
+margin-top:10px;
+padding:12px;
+border-radius:12px;
+font-weight:bold;
+}
+
+.correct{
+background:#dcffe0;
+color:#126124;
+}
+
+.wrong{
+background:#ffe2e2;
+color:#9b1f1f;
+}
+
+.score{
+position:fixed;
+bottom:16px;
+right:16px;
+background:#1d3f9f;
+color:white;
+padding:14px 18px;
+border-radius:16px;
+font-size:18px;
+}
+
+.visual{
+font-size:34px;
+text-align:center;
+margin:20px 0;
+}
+</style>
+</head>
+<body>
+
+<header>
+<h1>📘 KS3 Ratios</h1>
+<p>Interactive Maths Revision App</p>
+</header>
+
+<div class="container">
+
+<div class="card">
+<h2>🔍 What is a Ratio?</h2>
+<p>A ratio compares amounts.</p>
+
+<div class="visual">
+🍎 🍎 &nbsp;&nbsp; 🍊 🍊 🍊
+</div>
+
+<p><strong>Ratio = 2 : 3</strong></p>
+</div>
+
+<div class="card">
+<h2>🧠 Practice Questions</h2>
+
+<div id="questions"></div>
+
+</div>
+
+</div>
+
+<div class="score" id="scoreBox">
+Score: 0 / 10
+</div>
+
+<script>
+const questions = [
+{q:'Simplify 8 : 12',a:['2:3','2 : 3']},
+{q:'Complete 2 : 5 = 4 : ?',a:['10']},
+{q:'Simplify 15 : 25',a:['3:5','3 : 5']},
+{q:'Complete 3 : 4 = 12 : ?',a:['16']},
+{q:'Simplify 18 : 24',a:['3:4','3 : 4']},
+{q:'£30 shared in ratio 1 : 2. Smaller amount?',a:['10','£10']},
+{q:'£48 shared in ratio 2 : 4. Larger amount?',a:['32','£32']},
+{q:'Red : Blue = 3 : 7. Blue = 21. Red = ?',a:['9']},
+{q:'Boys : Girls = 5 : 6. Boys = 30. Girls = ?',a:['36']},
+{q:'Year 7 : Year 8 = 4 : 9 and total = 52. Year 7 = ?',a:['16']}
+];
+
+let score = 0;
+let answered = Array(questions.length).fill(false);
+
+const container = document.getElementById('questions');
+
+questions.forEach((item,index)=>{
+const div = document.createElement('div');
+
+div.className='question';
+
+div.innerHTML=`
+<h3>Question ${index+1}</h3>
+<p>${item.q}</p>
+<input id="input${index}" type="text" placeholder="Type answer">
+<button onclick="checkAnswer(${index})">Check Answer</button>
+<div class="feedback" id="feedback${index}"></div>
+`;
+
+container.appendChild(div);
+});
+
+function checkAnswer(index){
+
+const input=document.getElementById(`input${index}`);
+const feedback=document.getElementById(`feedback${index}`);
+
+const value=input.value.trim().toLowerCase();
+
+const correct=questions[index].a.some(
+ans=>ans.toLowerCase()===value
+);
+
+feedback.style.display='block';
+
+if(correct){
+
+feedback.className='feedback correct';
+feedback.innerHTML='✅ Correct!';
+
+if(!answered[index]){
+score++;
+answered[index]=true;
+}
+
+}else{
+
+feedback.className='feedback wrong';
+feedback.innerHTML=`❌ Correct answer: ${questions[index].a[0]}`;
+
+}
+
+document.getElementById('scoreBox').innerHTML=
+`Score: ${score} / 10`;
+
+}
+
+if ('serviceWorker' in navigator) {
+navigator.serviceWorker.register('sw.js');
+}
+</script>
+
+</body>
+</html>
